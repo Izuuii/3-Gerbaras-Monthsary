@@ -4,7 +4,7 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
 export const message = {
   title: 'Happy 20th Monthsary Antine',
-  hint: 'tap each gerbera 🌼 · click the garden to bloom flowers · drag to look around',
+  hint: 'tap each gerbera  ·  tap photos & garden  ·  drag to look around',
 }
 
 // Each message lives directly inside one of the 3 Blender 3D Gerberas.
@@ -57,6 +57,15 @@ export const YOUTUBE_SONG = {
   title: 'Always With Me',
   artist: 'Spirited Away',
 }
+
+export const photos = [
+  'photos/photo-06.jpg',
+  'photos/photo-03.png',
+  'photos/photo-05.jpg',
+  'photos/photo-07.jpg',
+  'photos/photo-01.png',
+  'photos/photo-08.png',
+].map(asset)
 
 export const MODEL_URL = asset('models/gerberas.glb')
 export const GARDEN_MODEL_URL = asset('models/garden.glb')

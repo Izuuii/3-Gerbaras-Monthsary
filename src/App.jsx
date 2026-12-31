@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
 import Experience from './components/Experience.jsx'
 import MessageOverlay from './components/MessageOverlay.jsx'
+import Lightbox from './components/Lightbox.jsx'
 import Loader from './components/Loader.jsx'
 import Music from './components/Music.jsx'
 import { FOV } from './components/layout.js'
@@ -12,6 +13,7 @@ export default function App() {
   const [sceneLoaded, setSceneLoaded] = useState(false)
   const [introDone, setIntroDone] = useState(false)
   const [activeIndex, setActiveIndex] = useState(null)
+  const [photoIndex, setPhotoIndex] = useState(null)
   const [readIds, setReadIds] = useState(() => new Set())
 
   // Give the blooming 3-Gerbera loader a smooth moment to unfurl before revealing the garden
@@ -23,6 +25,7 @@ export default function App() {
   const ready = sceneLoaded && introDone
 
   const handleSelectGerbera = useCallback((index) => {
+    setPhotoIndex(null)
     setActiveIndex(index)
     const id = gerberaMessages[index]?.id
     if (!id) return
@@ -32,6 +35,11 @@ export default function App() {
       next.add(id)
       return next
     })
+  }, [])
+
+  const handleSelectPhoto = useCallback((index) => {
+    setActiveIndex(null)
+    setPhotoIndex(index)
   }, [])
 
   const handleClose = useCallback(() => {
@@ -54,6 +62,7 @@ export default function App() {
           <Experience
             activeIndex={activeIndex}
             onSelectGerbera={handleSelectGerbera}
+            onPhotoClick={handleSelectPhoto}
             onReady={() => setSceneLoaded(true)}
           />
         </Suspense>
@@ -65,6 +74,8 @@ export default function App() {
         onSelect={handleSelectGerbera}
         onClose={handleClose}
       />
+
+      <Lightbox index={photoIndex} onChange={setPhotoIndex} />
 
       <Music />
       <Loader ready={ready} />

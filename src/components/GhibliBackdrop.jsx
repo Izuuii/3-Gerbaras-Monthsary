@@ -92,7 +92,7 @@ function WoodenSignLettering({ anchor, onSignClick }) {
     bc.width = 2048
     bc.height = 512
 
-    const subtitle = 'tap each gerbera  ·  click the garden to bloom flowers  ·  drag to look around'
+    const subtitle = message.hint
     drawSignTexture(fc, { title: message.title, subtitle })
     drawSignTexture(bc, { isBack: true })
 
@@ -108,7 +108,7 @@ function WoodenSignLettering({ anchor, onSignClick }) {
   // Redraw cleanly once Fraunces & Quicksand web fonts finish loading so glyphs are razor sharp!
   useEffect(() => {
     let active = true
-    const subtitle = 'tap each gerbera  ·  click the garden to bloom flowers  ·  drag to look around'
+    const subtitle = message.hint
     document.fonts?.ready?.then(() => {
       if (!active) return
       drawSignTexture(frontCanvas, { title: message.title, subtitle })

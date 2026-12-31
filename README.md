@@ -13,12 +13,14 @@ npm run dev   # then open http://localhost:5173
   1. **Soft Blush Pink Gerbera** — Why 3 Gerberas
   2. **Coral-Peach Gerbera** — Happy 20th Monthsary & Happy New Year
   3. **Warm Cream Gerbera** — How lucky Dan is to have Antine
+- **Tap any hanging Polaroid** on the left or right fairy-light garden clotheslines to view it full-size (arrows / swipe to flip through all 6 memories)
+- **Click anywhere in the 3D garden** (meadow, trees, lily pond, cottages, or floral wooden signpost) to bloom flowers, summon butterflies, splash ripples, or pop sparkles & hearts
 - **Drag to look 360° around the flower garden**, pinch or scroll to zoom
 - **Music pill** (bottom-right) plays/pauses *Always With Me (Spirited Away)* (embedded YouTube audio; change `YOUTUBE_SONG` in [`src/message.js`](src/message.js) anytime)
 
-## Edit the messages
+## Edit the messages or photos
 
-All text lives in [`src/message.js`](src/message.js) — no photos are included anywhere in the app.
+All text and the photo list live in [`src/message.js`](src/message.js) (photo files are in `public/photos/`).
 
 ## Rebuild the 3D Gerberas & Garden in Blender
 

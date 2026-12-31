@@ -4,11 +4,12 @@ import { ContactShadows, Environment, Lightformer, OrbitControls, Sparkles } fro
 import GhibliBackdrop from './GhibliBackdrop.jsx'
 import GardenInteractive from './GardenInteractive.jsx'
 import GerberaBouquet from './GerberaBouquet.jsx'
+import PhotoClothesline from './PhotoClothesline.jsx'
 import FallingPetals from './FallingPetals.jsx'
 import HeartBurst from './HeartBurst.jsx'
 import { cameraDistance } from './layout.js'
 
-export default function Experience({ activeIndex, onSelectGerbera, onReady }) {
+export default function Experience({ activeIndex, onSelectGerbera, onPhotoClick, onReady }) {
   const hearts = useRef()
   const gardenFx = useRef()
   const portrait = useThree((s) => s.size.width / s.size.height < 0.9)
@@ -20,6 +21,11 @@ export default function Experience({ activeIndex, onSelectGerbera, onReady }) {
   const handleGerberaSelect = (index, point, heartColor) => {
     hearts.current?.burst(point, 14, heartColor)
     onSelectGerbera?.(index)
+  }
+
+  const handlePhotoSelect = (index, point) => {
+    hearts.current?.burst(point, 10, '#ff8cb8')
+    onPhotoClick?.(index)
   }
 
   const handleGardenClick = (partName, point) => {
@@ -74,6 +80,7 @@ export default function Experience({ activeIndex, onSelectGerbera, onReady }) {
 
       <GhibliBackdrop onGardenClick={handleGardenClick} />
       <GardenInteractive ref={gardenFx} />
+      <PhotoClothesline onSelectPhoto={handlePhotoSelect} />
 
       <GerberaBouquet
         portrait={portrait}

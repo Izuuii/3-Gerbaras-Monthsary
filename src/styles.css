@@ -272,6 +272,104 @@ button {
   transform: scale(1.25);
 }
 
+/* ---------- photo lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px;
+  background: rgba(58, 20, 38, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fade-in 0.28s ease both;
+}
+
+.lightbox-frame {
+  margin: 0;
+  padding: 12px 12px 10px;
+  max-width: min(92vw, 680px);
+  background: #fffcf7;
+  border-radius: 6px;
+  box-shadow: 0 30px 64px -20px rgba(0, 0, 0, 0.5);
+  animation: pop-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.18) both;
+}
+
+.lightbox-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 175px);
+  border-radius: 2px;
+  object-fit: contain;
+}
+
+.lightbox-frame figcaption {
+  padding-top: 9px;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--rose-700);
+}
+
+.lightbox-nav,
+.lightbox-close {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.9);
+  color: var(--rose-700);
+  font-size: 1.9rem;
+  line-height: 1;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.42);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.lightbox-nav:hover,
+.lightbox-close:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-nav:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-nav.prev {
+  left: max(12px, env(safe-area-inset-left));
+}
+
+.lightbox-nav.next {
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.lightbox-close {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
 /* ---------- music toggle (YouTube pill) ---------- */
 
 .yt-audio-host {
